@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gigante Real Estate | Pune's Premier Property Consultants</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --deep: #0A0A0F;
+    --dark: #111118;
+    --panel: #16161F;
+    --border: rgba(201,168,76,0.18);
+    --text: #E8E8F0;
+    --muted: #888899;
+    --white: #FAFAFA;
+    --east: #1A6B55;
+    --east-light: #27A882;
+    --west: #1A3B6B;
+    --west-light: #2760B8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 0 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: all 0.3s;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.2rem; color: var(--deep);
+  }
+
+  .logo-text { line-height: 1.1; }
+  .logo-text span:first-child {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .logo-text span:last-child {
+    font-size: 0.62rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.05em;
+    text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 100%;
+    height: 1px; background: var(--gold); transition: right 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    padding: 0.6rem 1.4rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--deep) !important;
+  }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--gold); margin: 5px 0; transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,10,15,0.97) 0%, rgba(10,10,15,0.7) 60%, rgba(10,10,15,0.95) 100%),
+      url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80') center/cover no-repeat;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: var(--gold); top: -100px; right: 10%; animation: float1 8s ease-in-out infinite; }
+  .hero-orb-2 { width: 300px; height: 300px; background: #2760B8; bottom: 10%; left: 5%; animation: float2 10s ease-in-out infinite; }
+
+  @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+  @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(20px)} }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1300px; margin: 0 auto; padding: 0 3rem;
+    padding-top: 100px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before { content: '◆'; font-size: 0.5rem; }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.03;
+    font-weight: 900;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    max-width: 540px;
+    margin-top: 1.5rem;
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--muted);
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    color: var(--deep); font-weight: 600;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-size: 0.9rem; letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.3); }
+
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    color: var(--text); font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px; cursor: pointer;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+  .stat-item { border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--white);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── SEARCH BAR ── */
+  #search-section {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 3rem;
+  }
+
+  .search-wrap {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;
+  }
+
+  .search-field {
+    flex: 1; min-width: 180px;
+  }
+  .search-field label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .search-field select, .search-field input {
+    width: 100%; padding: 0.75rem 1rem;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 4px; color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-field select:focus, .search-field input:focus { border-color: var(--gold); }
+  .search-field select option { background: var(--dark); }
+
+  .search-btn {
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    color: var(--deep); font-weight: 600;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-size: 0.9rem; white-space: nowrap;
+    transition: transform 0.2s;
+  }
+  .search-btn:hover { transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+  .container { max-width: 1300px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 580px; }
+
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: gap; gap: 1rem; }
+  .view-all {
+    color: var(--gold); text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid transparent; transition: border-color 0.2s;
+    white-space: nowrap;
+  }
+  .view-all:hover { border-color: var(--gold); }
+
+  /* ── ZONE TABS ── */
+  .zone-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .zone-tab {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 100px; background: transparent;
+    color: var(--muted); font-size: 0.85rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.25s;
+  }
+  .zone-tab.active-east { background: var(--east); border-color: var(--east); color: #fff; }
+  .zone-tab.active-west { background: var(--west); border-color: var(--west); color: #fff; }
+  .zone-tab.active-all { background: var(--gold); border-color: var(--gold); color: var(--deep); font-weight: 600; }
+  .zone-tab:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── PROJECT GRID ── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .card-img {
+    height: 220px; overflow: hidden; position: relative;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .project-card:hover .card-img img { transform: scale(1.06); }
+
+  .card-zone-badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .badge-east { background: var(--east); color: #fff; }
+  .badge-west { background: var(--west); color: #fff; }
+
+  .card-status {
+    position: absolute; top: 12px; right: 12px;
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 0.68rem; font-weight: 600;
+  }
+  .status-new { background: rgba(201,168,76,0.2); color: var(--gold); border: 1px solid var(--gold); }
+  .status-ready { background: rgba(39,168,130,0.15); color: var(--east-light); border: 1px solid var(--east-light); }
+  .status-uc { background: rgba(39,96,184,0.15); color: var(--west-light); border: 1px solid var(--west-light); }
+
+  .card-body { padding: 1.4rem; }
+
+  .card-developer {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dev-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; line-height: 1.2;
+    margin-bottom: 0.4rem; color: var(--white);
+  }
+
+  .card-location {
+    font-size: 0.82rem; color: var(--muted);
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 1rem;
+  }
+  .card-location svg { flex-shrink: 0; }
+
+  .card-specs {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    padding: 0.8rem 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .spec-item { font-size: 0.8rem; color: var(--muted); }
+  .spec-item strong { color: var(--text); display: block; font-size: 0.88rem; }
+
+  .card-price {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .price-label { font-size: 0.7rem; color: var(--muted); }
+  .price-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--gold);
+  }
+  .price-sub { font-size: 0.72rem; color: var(--muted); }
+
+  .card-btn {
+    padding: 0.55rem 1.2rem;
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); border-radius: 4px; cursor: pointer;
+    font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .card-btn:hover { background: var(--gold); color: var(--deep); }
+
+  /* ── DEVELOPERS STRIP ── */
+  #developers {
+    background: var(--panel);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+
+  .dev-card {
+    background: var(--dark);
+    padding: 1.8rem 1rem; text-align: center;
+    transition: background 0.25s;
+    cursor: pointer;
+  }
+  .dev-card:hover { background: var(--panel); }
+
+  .dev-logo {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #5A3A00);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.3rem; color: var(--deep);
+  }
+
+  .dev-name { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .dev-count { font-size: 0.7rem; color: var(--muted); }
+
+  /* ── WHY US ── */
+  #why { background: var(--deep); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 16px; overflow: hidden;
+  }
+  .why-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .why-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.8) 0%, transparent 50%);
+  }
+  .why-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2;
+    background: rgba(10,10,15,0.9);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.4rem;
+    backdrop-filter: blur(10px);
+  }
+  .why-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--gold);
+  }
+  .why-badge-text { font-size: 0.78rem; color: var(--muted); }
+
+  .feature-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem;
+    background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+  .feature-item:hover { border-color: rgba(201,168,76,0.4); }
+
+  .feature-icon {
+    width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .feature-text h4 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .feature-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--panel); border-top: 1px solid var(--border); }
+
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: var(--dark); padding: 2rem;
+    border: 1px solid var(--border); border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.35); }
+
+  .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #5A3A00);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--deep);
+  }
+  .testi-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+  .testi-proj { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--deep); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+
+  .contact-info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ci-icon {
+    width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .ci-text h4 { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+  .ci-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .contact-form {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { height: 110px; }
+
+  .form-submit {
+    width: 100%; padding: 0.9rem;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    color: var(--deep); font-weight: 700; font-size: 0.95rem;
+    border: none; border-radius: 6px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+  }
+  .footer-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-about p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; }
+
+  .footer-col h4 {
+    font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1300px; margin: 0 auto;
+    padding-top: 1.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+  .footer-rera { font-size: 0.78rem; color: var(--muted); }
+  .footer-rera span { color: var(--gold); }
+
+  .social-links { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+  .social-link {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 998;
+    width: 56px; height: 56px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform 0.2s;
+    animation: pulse 2s infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+  @keyframes pulse {
+    0%,100%{box-shadow: 0 6px 24px rgba(37,211,102,0.4)}
+    50%{box-shadow: 0 6px 32px rgba(37,211,102,0.7)}
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9000;
+    backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+    max-width: 520px; width: 90%;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.5rem;
+  }
+  .modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    section { padding: 4rem 1.5rem; }
+    .hero-content { padding: 0 1.5rem; padding-top: 100px; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why-visual { aspect-ratio: 16/9; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    #search-section { padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .project-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 2.6rem; }
+  }
+
+  /* ── NAV MOBILE OPEN ── */
+  .nav-mobile {
+    display: none; position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(10,10,15,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem; z-index: 999;
+    flex-direction: column; gap: 1rem;
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    color: var(--muted); text-decoration: none;
+    font-size: 1rem; padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .nav-mobile a:hover { color: var(--gold); }
+
+  /* project hidden class */
+  .project-card.hidden { display: none; }
+
+  /* success message */
+  .success-msg {
+    display: none; padding: 1rem; background: rgba(39,168,130,0.1);
+    border: 1px solid var(--east-light); border-radius: 6px;
+    color: var(--east-light); font-size: 0.88rem; text-align: center;
+    margin-top: 1rem;
+  }
+  .success-msg.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">G</div>
+    <div class="logo-text">
+      <span>Gigante</span>
+      <span>Real Estate · Pune</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#developers">Developers</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="nav-mobile" id="mobileMenu">
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#developers" onclick="toggleMenu()">Developers</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Pune's Trusted Real Estate Partner Since 2010</div>
+    <h1 class="hero-h1">Find Your<br/><em>Perfect Home</em><br/>in Pune</h1>
+    <p class="hero-sub">Connecting discerning buyers with Pune's finest residential projects — from East Pune's tech corridors to West Pune's serene neighbourhoods.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">Explore Projects</a>
+      <a href="#contact" class="btn-outline">Talk to an Expert</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Happy Families</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">85+</div>
+        <div class="stat-label">Projects Listed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years in Pune</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹2,400Cr+</div>
+        <div class="stat-label">Deals Closed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div id="search-section">
+  <div class="search-wrap">
+    <div class="search-field">
+      <label>Zone</label>
+      <select id="filterZone" onchange="filterProjects()">
+        <option value="all">All Pune</option>
+        <option value="east">East Pune</option>
+        <option value="west">West Pune</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Developer</label>
+      <select id="filterDev" onchange="filterProjects()">
+        <option value="all">All Developers</option>
+        <option value="Godrej Properties">Godrej Properties</option>
+        <option value="VTP Realty">VTP Realty</option>
+        <option value="Rohan Builders">Rohan Builders</option>
+        <option value="Nyati Group">Nyati Group</option>
+        <option value="Shapoorji Pallonji">Shapoorji Pallonji</option>
+        <option value="VJ Realty">VJ Realty</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Property Type</label>
+      <select>
+        <option>All Types</option>
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>4 BHK & Above</option>
+        <option>Plots</option>
+        <option>Villas</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Budget</label>
+      <select>
+        <option>Any Budget</option>
+        <option>Under ₹50L</option>
+        <option>₹50L – ₹1Cr</option>
+        <option>₹1Cr – ₹1.5Cr</option>
+        <option>₹1.5Cr – ₹2.5Cr</option>
+        <option>₹2.5Cr+</option>
+      </select>
+    </div>
+    <button class="search-btn" onclick="filterProjects()">🔍 Search</button>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div>
+        <div class="section-tag">Featured Projects</div>
+        <h2 class="section-h2">Premium Projects<br/>Across Pune</h2>
+        <p class="section-sub">Handpicked residences from Pune's most trusted developers across East and West zones.</p>
+      </div>
+      <a href="#contact" class="view-all">View All Projects →</a>
+    </div>
+
+    <div class="zone-tabs">
+      <button class="zone-tab active-all" onclick="setZone('all', this)">All Projects</button>
+      <button class="zone-tab" onclick="setZone('east', this)">🟢 East Pune</button>
+      <button class="zone-tab" onclick="setZone('west', this)">🔵 West Pune</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <!-- GODREJ - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="Godrej Properties" onclick="openEnquiry('Godrej Infinity — Kharadi')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80" alt="Godrej Infinity"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-new">New Launch</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Godrej Properties</div>
+          <div class="card-name">Godrej Infinity</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Kharadi, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>850–1,650 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>32 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Dec 2026</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹92 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GODREJ - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="Godrej Properties" onclick="openEnquiry('Godrej Rejuve — Wakad')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Godrej Rejuve"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-uc">Under Construction</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Godrej Properties</div>
+          <div class="card-name">Godrej Rejuve</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Wakad, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>900–1,700 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>28 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Mar 2027</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹1.05 Cr</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VTP - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="VTP Realty" onclick="openEnquiry('VTP Celestia — Wadgaon Sheri')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&q=80" alt="VTP Celestia"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-ready">Ready to Move</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>VTP Realty</div>
+          <div class="card-name">VTP Celestia</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Wadgaon Sheri, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>1, 2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>500–1,380 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>20 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Ready</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹58 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VTP - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="VTP Realty" onclick="openEnquiry('VTP Sierra — Baner')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="VTP Sierra"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-uc">Under Construction</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>VTP Realty</div>
+          <div class="card-name">VTP Sierra</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Baner, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>780–1,480 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>25 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Jun 2026</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹88 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROHAN - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="Rohan Builders" onclick="openEnquiry('Rohan Abhilasha — Wagholi')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Rohan Abhilasha"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-ready">Ready to Move</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Rohan Builders</div>
+          <div class="card-name">Rohan Abhilasha</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Wagholi, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>1, 2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>450–1,200 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>14 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Ready</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹42 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROHAN - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="Rohan Builders" onclick="openEnquiry('Rohan Iksha — Mahalunge')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Rohan Iksha"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-new">New Launch</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Rohan Builders</div>
+          <div class="card-name">Rohan Iksha</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Mahalunge, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>750–1,350 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>22 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Sep 2027</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹78 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NYATI - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="Nyati Group" onclick="openEnquiry('Nyati Eternity — Undri')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Nyati Eternity"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-uc">Under Construction</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Nyati Group</div>
+          <div class="card-name">Nyati Eternity</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Undri, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>820–1,550 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>18 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Dec 2026</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹68 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NYATI - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="Nyati Group" onclick="openEnquiry('Nyati Empress — Hinjawadi')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Nyati Empress"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-new">New Launch</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Nyati Group</div>
+          <div class="card-name">Nyati Empress</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Hinjawadi, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2, 3 & 4 BHK</strong>Config</div>
+            <div class="spec-item"><strong>920–2,200 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>30 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Mar 2028</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹96 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAPOORJI - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="Shapoorji Pallonji" onclick="openEnquiry('SP Shukhobrishti — Manjri')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="SP Shukhobrishti"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-uc">Under Construction</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Shapoorji Pallonji</div>
+          <div class="card-name">SP Shukhobrishti</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Manjri, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>1, 2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>480–1,280 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>16 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Jun 2027</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹52 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAPOORJI - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="Shapoorji Pallonji" onclick="openEnquiry('SP Joyville — Hinjawadi')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1560185127-6a12e04c8f1a?w=600&q=80" alt="SP Joyville"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-ready">Ready to Move</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>Shapoorji Pallonji</div>
+          <div class="card-name">SP Joyville</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Hinjawadi Phase 2, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>1 & 2 BHK</strong>Config</div>
+            <div class="spec-item"><strong>420–880 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>12 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Ready</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹44 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VJ - EAST -->
+      <div class="project-card fade-in" data-zone="east" data-dev="VJ Realty" onclick="openEnquiry('VJ Urban Heights — Viman Nagar')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1549517045-bc93de075e53?w=600&q=80" alt="VJ Urban Heights"/>
+          <span class="card-zone-badge badge-east">East Pune</span>
+          <span class="card-status status-new">New Launch</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>VJ Realty</div>
+          <div class="card-name">VJ Urban Heights</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Viman Nagar, East Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>760–1,420 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>24 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Dec 2027</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹85 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VJ - WEST -->
+      <div class="project-card fade-in" data-zone="west" data-dev="VJ Realty" onclick="openEnquiry('VJ Skyline — Pimple Saudagar')">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="VJ Skyline"/>
+          <span class="card-zone-badge badge-west">West Pune</span>
+          <span class="card-status status-uc">Under Construction</span>
+        </div>
+        <div class="card-body">
+          <div class="card-developer"><div class="dev-dot"></div>VJ Realty</div>
+          <div class="card-name">VJ Skyline</div>
+          <div class="card-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Pimple Saudagar, West Pune
+          </div>
+          <div class="card-specs">
+            <div class="spec-item"><strong>2 & 3 BHK</strong>Config</div>
+            <div class="spec-item"><strong>800–1,500 sq.ft</strong>Carpet</div>
+            <div class="spec-item"><strong>20 Floors</strong>Height</div>
+            <div class="spec-item"><strong>Sep 2026</strong>Possession</div>
+          </div>
+          <div class="card-price">
+            <div>
+              <div class="price-label">Starting From</div>
+              <div class="price-val">₹74 L</div>
+              <div class="price-sub">Onwards</div>
+            </div>
+            <button class="card-btn">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /project-grid -->
+  </div>
+</section>
+
+<!-- DEVELOPERS -->
+<section id="developers">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div>
+        <div class="section-tag">Our Partners</div>
+        <h2 class="section-h2">Trusted Developer<br/>Ecosystem</h2>
+      </div>
+    </div>
+    <div class="dev-grid fade-in">
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#1B6CA8,#0D3A5E)">G</div>
+        <div class="dev-name">Godrej Properties</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#E44D26,#6B0000)">V</div>
+        <div class="dev-name">VTP Realty</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#27A882,#0A4035)">R</div>
+        <div class="dev-name">Rohan Builders</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#8B4E9B,#3A0050)">N</div>
+        <div class="dev-name">Nyati Group</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#C9A84C,#5A3A00)">S</div>
+        <div class="dev-name">Shapoorji Pallonji</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-logo" style="background: linear-gradient(135deg,#2760B8,#0D1E4A)">VJ</div>
+        <div class="dev-name">VJ Realty</div>
+        <div class="dev-count">2 Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual fade-in">
+        <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=800&q=80" alt="Gigante Team"/>
+        <div class="why-badge">
+          <div class="why-badge-num">15+</div>
+          <div class="why-badge-text">Years of Excellence<br/>in Pune Real Estate</div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-h2">The Gigante<br/>Advantage</h2>
+        <p class="section-sub">We've been helping Pune families find their dream homes since 2010 — with zero brokerage surprises, complete transparency, and deep local expertise.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-text">
+              <h4>Verified RERA Projects Only</h4>
+              <p>Every project in our portfolio is RERA registered and legally verified. We only work with developers who meet our due diligence standards.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💼</div>
+            <div class="feature-text">
+              <h4>End-to-End Home Buying Assistance</h4>
+              <p>From site visits and loan assistance to registration and possession — our experts walk with you at every step.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📍</div>
+            <div class="feature-text">
+              <h4>Hyper-Local Pune Expertise</h4>
+              <p>Specialising in East & West Pune micro-markets — Kharadi, Wagholi, Hinjawadi, Baner, Wakad, Viman Nagar and more.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💰</div>
+            <div class="feature-text">
+              <h4>Best Price Guarantee</h4>
+              <p>Direct developer tie-ups mean you get the same or better price than going directly — with expert guidance added for free.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div>
+        <div class="section-tag">Happy Clients</div>
+        <h2 class="section-h2">What Our Clients<br/>Say About Us</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Gigante helped me find a perfect 2 BHK in Kharadi within my budget. Their team was extremely professional and guided me through the entire home loan process. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RS</div>
+          <div>
+            <div class="testi-name">Rahul Sharma</div>
+            <div class="testi-proj">Bought at Godrej Infinity, Kharadi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As an NRI investor, I was worried about buying in Pune remotely. Gigante's team handled everything — site visit videos, legal checks, registration. Absolutely seamless experience."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PP</div>
+          <div>
+            <div class="testi-name">Priya Patel</div>
+            <div class="testi-proj">Invested in VTP Sierra, Baner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The best part was that there were no hidden charges or last-minute surprises. Gigante was transparent about everything from day one. Bought my dream home in Undri."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <div class="testi-name">Amit More</div>
+            <div class="testi-proj">Bought at Nyati Eternity, Undri</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Team Gigante understood my investment goals perfectly. They showed me only relevant options and helped me get a great deal on a Shapoorji project. True experts in Pune real estate."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SK</div>
+          <div>
+            <div class="testi-name">Sanjana Kulkarni</div>
+            <div class="testi-proj">Invested in SP Joyville, Hinjawadi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Moving to Pune from Mumbai was stressful, but Gigante made the home search so easy. They arranged multiple site visits in one day across West Pune. Very efficient and courteous team!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">VD</div>
+          <div>
+            <div class="testi-name">Vivek Deshmukh</div>
+            <div class="testi-proj">Bought at Rohan Iksha, Mahalunge</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I was a first-time home buyer with lots of questions. The Gigante advisor patiently explained every detail about RERA, SBA vs carpet area, and home loan eligibility. Truly exceptional service."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NS</div>
+          <div>
+            <div class="testi-name">Neha Singh</div>
+            <div class="testi-proj">Bought at VJ Urban Heights, Viman Nagar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-in">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-h2">Let's Find Your<br/>Perfect Home</h2>
+        <p class="section-sub">Our expert property consultants are ready to help you navigate Pune's real estate market. Reach out today for a free consultation.</p>
+
+        <div style="margin-top: 2.5rem;">
+          <div class="contact-info-item">
+            <div class="ci-icon">📍</div>
+            <div class="ci-text">
+              <h4>Office Address</h4>
+              <p>Ground Floor, Koregaon Park Plaza,<br/>North Main Road, Koregaon Park,<br/>Pune, Maharashtra — 411 001</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📞</div>
+            <div class="ci-text">
+              <h4>Phone</h4>
+              <p>+91 98765 43210<br/>+91 20-1234 5678</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">✉️</div>
+            <div class="ci-text">
+              <h4>Email</h4>
+              <p>info@giganterealestate.in<br/>sales@giganterealestate.in</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">🕐</div>
+            <div class="ci-text">
+              <h4>Office Hours</h4>
+              <p>Monday – Saturday: 9:00 AM – 7:00 PM<br/>Sunday: 10:00 AM – 4:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-in">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.4rem;">Book Free Consultation</h3>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1.8rem;">Fill in your details and our expert will call you within 2 hours.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Rahul"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Sharma"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210"/>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="rahul@example.com"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Zone Preference</label>
+            <select>
+              <option>Any Zone</option>
+              <option>East Pune</option>
+              <option>West Pune</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget Range</label>
+            <select>
+              <option>Select Budget</option>
+              <option>Under ₹50L</option>
+              <option>₹50L – ₹1Cr</option>
+              <option>₹1Cr – ₹1.5Cr</option>
+              <option>₹1.5Cr – ₹2.5Cr</option>
+              <option>₹2.5Cr+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your requirements — preferred developer, locality, home type..."></textarea>
+        </div>
+
+        <button class="form-submit" onclick="submitForm()">📞 Request Free Callback</button>
+        <div class="success-msg" id="successMsg">
+          ✅ Thank you! Our consultant will call you within 2 hours.
+        </div>
+        <p style="font-size: 0.72rem; color: var(--muted); margin-top: 0.8rem; text-align: center;">
+          🔒 Your details are 100% confidential and never shared
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="#" class="logo" style="display:inline-flex;">
+        <div class="logo-icon">G</div>
+        <div class="logo-text">
+          <span>Gigante</span>
+          <span>Real Estate · Pune</span>
+        </div>
+      </a>
+      <p>Pune's trusted real estate consultancy specialising in premium residential projects across East and West Pune. We connect families with their dream homes since 2010.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#projects">All Projects</a></li>
+        <li><a href="#developers">Developers</a></li>
+        <li><a href="#why">Why Gigante</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>East Pune</h4>
+      <ul>
+        <li><a href="#">Kharadi</a></li>
+        <li><a href="#">Wadgaon Sheri</a></li>
+        <li><a href="#">Wagholi</a></li>
+        <li><a href="#">Undri</a></li>
+        <li><a href="#">Manjri</a></li>
+        <li><a href="#">Viman Nagar</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>West Pune</h4>
+      <ul>
+        <li><a href="#">Wakad</a></li>
+        <li><a href="#">Baner</a></li>
+        <li><a href="#">Hinjawadi</a></li>
+        <li><a href="#">Mahalunge</a></li>
+        <li><a href="#">Pimple Saudagar</a></li>
+        <li><a href="#">Balewadi</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Gigante Real Estate Pvt. Ltd. All rights reserved.</p>
+    <p class="footer-rera">RERA Reg. No: <span>A52100001234</span> | MahaRERA · Maharashtra</p>
+    <p style="font-size:0.78rem; color: var(--muted);">
+      <a href="#" style="color:var(--muted); text-decoration: none; margin-right: 1rem;">Privacy Policy</a>
+      <a href="#" style="color:var(--muted); text-decoration: none;">Terms of Use</a>
+    </p>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919876543210?text=Hi%20Gigante%20Real%20Estate%2C%20I%20am%20looking%20for%20a%20property%20in%20Pune." class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.859L.057 23.885l6.243-1.644C7.921 23.404 9.905 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.889 0-3.648-.538-5.134-1.467l-.368-.219-3.808 1.003 1.016-3.718-.239-.384A9.791 9.791 0 0 1 2.182 12C2.182 6.577 6.577 2.182 12 2.182c5.424 0 9.818 4.395 9.818 9.818 0 5.424-4.394 9.818-9.818 9.818z"/></svg>
+</a>
+
+<!-- ENQUIRY MODAL -->
+<div class="modal-overlay" id="enquiryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Enquire About<br/><span id="modalProjectName" style="color:var(--gold)"></span></h3>
+    <p>Leave your details and our specialist will get back to you within 2 hours.</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Full Name"/>
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com"/>
+    </div>
+    <button class="form-submit" onclick="submitModal()" style="margin-top:0.5rem;">Request Site Visit & Price Details</button>
+    <div class="success-msg" id="modalSuccess">
+      ✅ Enquiry submitted! We'll call you shortly.
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.5)' : 'none';
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ZONE FILTER
+  let activeZone = 'all';
+
+  function setZone(zone, btn) {
+    activeZone = zone;
+    document.querySelectorAll('.zone-tab').forEach(t => {
+      t.classList.remove('active-all','active-east','active-west');
+    });
+    if(zone === 'all') btn.classList.add('active-all');
+    else if(zone === 'east') btn.classList.add('active-east');
+    else btn.classList.add('active-west');
+    filterProjects();
+  }
+
+  function filterProjects() {
+    const zone = document.getElementById('filterZone').value;
+    const dev = document.getElementById('filterDev').value;
+
+    if(zone !== 'all') activeZone = zone;
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      const cardZone = card.dataset.zone;
+      const cardDev = card.dataset.dev;
+      const zoneOk = activeZone === 'all' || cardZone === activeZone;
+      const devOk = dev === 'all' || cardDev === dev;
+      card.classList.toggle('hidden', !(zoneOk && devOk));
+    });
+  }
+
+  // MODAL
+  function openEnquiry(projectName) {
+    document.getElementById('modalProjectName').textContent = projectName;
+    document.getElementById('enquiryModal').classList.add('open');
+    document.getElementById('modalSuccess').classList.remove('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('enquiryModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('enquiryModal').addEventListener('click', function(e) {
+    if(e.target === this) closeModal();
+  });
+
+  function submitModal() {
+    document.getElementById('modalSuccess').classList.add('show');
+    setTimeout(closeModal, 2500);
+  }
+
+  function submitForm() {
+    document.getElementById('successMsg').classList.add('show');
+    setTimeout(() => document.getElementById('successMsg').classList.remove('show'), 5000);
+  }
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger children
+        e.target.querySelectorAll('.project-card.fade-in, .testi-card.fade-in').forEach((c,i) => {
+          c.style.transitionDelay = (i * 0.08) + 's';
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix='') {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if(current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current).toLocaleString('en-IN') + suffix;
+    }, 25);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        nums[0] && animateCounter(nums[0], 1200, '+');
+        nums[1] && animateCounter(nums[1], 85, '+');
+        nums[2] && animateCounter(nums[2], 15, '+');
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+
+  const heroStats = document.querySelector('.hero-stats');
+  if(heroStats) statsObserver.observe(heroStats);
+</script>
+</body>
+</html>
